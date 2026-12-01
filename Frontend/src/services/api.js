@@ -128,6 +128,24 @@ api.interceptors.response.use(
           },
         });
       }
+      if (url.includes('/notifications')) {
+        return Promise.resolve({
+          data: {
+            notifications: [
+              { _id: 'n1', type: 'tip', title: 'AI Insight Ready', message: 'You saved ₹650 on food this week!', read: false },
+              { _id: 'n2', type: 'budget_alert', title: 'Budget On Track', message: 'You have spent 42% of your monthly budget.', read: true },
+            ],
+            unreadCount: 1,
+          },
+        });
+      }
+      if (url.includes('/challenges')) {
+        return Promise.resolve({
+          data: {
+            challenges: [],
+          },
+        });
+      }
       return Promise.resolve({ data: { success: true } });
     }
 

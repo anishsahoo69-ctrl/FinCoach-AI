@@ -100,3 +100,24 @@ Check backend server status.
 |---|---|---|---|
 | `POST` | `/api/ai/chat` | Context-aware financial coaching chat response | Required |
 | `POST` | `/api/ai/scan` | Multipart form upload (`receipt`) returning extracted merchant, amount, date, category, and confidence | Required |
+
+---
+
+## 10. Notifications (`/api/notifications`)
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| `GET` | `/api/notifications` | Fetch latest user notifications and unread count | Required |
+| `PUT` | `/api/notifications/read-all` | Mark all notifications as read | Required |
+| `PUT` | `/api/notifications/:id/read` | Mark a specific notification as read | Required |
+
+---
+
+## 11. Challenges (`/api/challenges`)
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| `GET` | `/api/challenges` | List user challenges (auto-seeds starter challenges on first load) | Required |
+| `POST` | `/api/challenges` | Create a custom challenge | Required |
+| `PUT` | `/api/challenges/:id/progress` | Increment challenge progress and mark completed when target met | Required |
+| `DELETE` | `/api/challenges/:id` | Delete a challenge | Required |

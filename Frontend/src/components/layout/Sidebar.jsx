@@ -20,6 +20,7 @@ import {
   SlidersHorizontal,
   ShieldCheck,
   Shield,
+  X,
 } from 'lucide-react';
 import { logout } from '../../store/authSlice';
 import { toggleSidebar } from '../../store/uiSlice';
@@ -50,45 +51,63 @@ const secondaryNavItems = [
   { label: 'Simulator', path: '/dashboard/simulator', icon: SlidersHorizontal },
 ];
 
-export const Sidebar = () => {
+export const Sidebar = ({ mobileOpen = false, onClose }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { user } = useSelector((state) => state.auth);
   const { sidebarOpen } = useSelector((state) => state.ui);
 
   const handleLogout = () => {
+    onClose?.();
     dispatch(logout());
     navigate('/login');
   };
 
   return (
-    <aside
-      className={`fixed top-0 left-0 z-30 h-screen transition-all duration-300 bg-white dark:bg-[#111827] border-r border-[#E5E7EB] dark:border-[#1F2937] flex flex-col ${
-        sidebarOpen ? 'w-64' : 'w-20'
-      }`}
-    >
-      {/* Sidebar Header */}
-      <div className="h-16 flex items-center justify-between px-4 border-b border-[#E5E7EB] dark:border-[#1F2937]">
-        <NavLink to="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
-          <div className="w-8 h-8 rounded-lg bg-[#625BEE] flex items-center justify-center text-white shrink-0 shadow-xs">
-            <ShieldCheck className="w-5 h-5" />
-          </div>
-          {sidebarOpen && (
-            <span className="text-base font-bold tracking-tight text-[#111827] dark:text-white truncate">
-              FinCoach<span className="text-[#625BEE]">AI</span>
-            </span>
-          )}
-        </NavLink>
+    <>
+      {mobileOpen && (
+        <div
+          className="fixed inset-0 z-20 bg-black/50 backdrop-blur-xs lg:hidden"
+          onClick={onClose}
+          aria-hidden="true"
+        />
+      )}
+      <aside
+        className={`fixed top-0 left-0 z-30 h-screen transition-all duration-300 bg-white dark:bg-[#111827] border-r border-[#E5E7EB] dark:border-[#1F2937] flex flex-col ${
+          sidebarOpen ? 'w-64' : 'lg:w-20 w-64'
+        } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+      >
+        {/* Sidebar Header */}
+        <div className="h-16 flex items-center justify-between px-4 border-b border-[#E5E7EB] dark:border-[#1F2937]">
+          <NavLink to="/dashboard" onClick={onClose} className="flex items-center gap-2.5 overflow-hidden">
+            <div className="w-8 h-8 rounded-lg bg-[#625BEE] flex items-center justify-center text-white shrink-0 shadow-xs">
+              <ShieldCheck className="w-5 h-5" />
+            </div>
+            {(sidebarOpen || mobileOpen) && (
+              <span className="text-base font-bold tracking-tight text-[#111827] dark:text-white truncate">
+                FinCoach<span className="text-[#625BEE]">AI</span>
+              </span>
+            )}
+          </NavLink>
 
-        <button
-          type="button"
-          onClick={() => dispatch(toggleSidebar())}
-          className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#111827] dark:hover:text-white hover:bg-[#F1F5F9] dark:hover:bg-[#1F2937] cursor-pointer"
-          aria-label="Toggle sidebar"
-        >
-          {sidebarOpen ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={() => dispatch(toggleSidebar())}
+            className="hidden lg:inline-flex p-1.5 rounded-lg text-[#94A3B8] hover:text-[#111827] dark:hover:text-white hover:bg-[#F1F5F9] dark:hover:bg-[#1F2937] cursor-pointer"
+            aria-label="Toggle sidebar"
+          >
+            {sidebarOpen ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="lg:hidden p-1.5 rounded-lg text-[#94A3B8] hover:text-[#111827] dark:hover:text-white hover:bg-[#F1F5F9] dark:hover:bg-[#1F2937] cursor-pointer"
+            aria-label="Close navigation menu"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
       {/* Main Navigation Items */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
@@ -221,6 +240,7 @@ export const Sidebar = () => {
         </button>
       </div>
     </aside>
+    </>
   );
 };
 
