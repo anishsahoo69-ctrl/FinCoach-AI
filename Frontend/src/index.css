@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-navy: #111827;
+  --color-primary: #625BEE;
+  --color-primary-dark: #4F46E5;
+  --color-primary-hover: #5046E5;
+  --color-primary-secondary: #817CF3;
+  --color-primary-light: #EEF2FF;
+  
+  --color-growth: #16A34A;
+  --color-success: #16A34A;
+  --color-success-light: #DCFCE7;
+  
+  --color-warning: #F59E0B;
+  --color-warning-light: #FEF3C7;
+  
+  --color-danger: #DC2626;
+  --color-danger-light: #FEE2E2;
+  
+  --color-background: #F7F8FC;
+  --color-surface: #FFFFFF;
+  --color-brand-text: #111827;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-border: #E5E7EB;
+  --color-border-light: #F1F5F9;
+
+  --color-dark-bg: #0B0F19;
+  --color-dark-surface: #111827;
+  --color-dark-surface-hover: #1F2937;
+  --color-dark-text: #F9FAFB;
+  --color-dark-text-secondary: #9CA3AF;
+  --color-dark-border: #1F2937;
+}
+
+
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-brand-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.dark {
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+}
+
+/* Tabular numerals for all financial figures and numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'cv02' 1, 'cv03' 1, 'cv04' 1, 'cv11' 1;
+}
+
+/* Premium fintech subtle card shadows */
+.fintech-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .fintech-card {
+  background-color: #111827;
+  border-color: #1F2937;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+}
+
+.fintech-card-hover:hover {
+  border-color: #D1D5DB;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  transform: translateY(-1px);
+}
+
+.dark .fintech-card-hover:hover {
+  border-color: #374151;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Linear & Stripe gradient glow utilities */
+.glow-indigo {
+  background: radial-gradient(circle at 50% 50%, rgba(98, 91, 238, 0.12) 0%, rgba(98, 91, 238, 0) 70%);
+}
+
+.glow-mesh {
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(98, 91, 238, 0.08) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(129, 124, 243, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(22, 163, 74, 0.04) 0px, transparent 50%);
+}
+
+.dark .glow-mesh {
+  background-image: 
+    radial-gradient(at 10% 20%, rgba(98, 91, 238, 0.15) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(129, 124, 243, 0.1) 0px, transparent 50%),
+    radial-gradient(at 50% 80%, rgba(22, 163, 74, 0.08) 0px, transparent 50%);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
